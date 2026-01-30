@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+	  
+	  <div class="container">
+		  
+		  <ul class="nav">
+			  <li class="nav-item">
+				  <a class="nav-link active" aria-current="page" href="dashboard">View Dashboard</a> 
+			  </li>
+			  
+			  <li class="nav-item">
+				  <a class="nav-link active" aria-current="page" href="enquiry">Add Enquiry</a> 
+			  </li>
+			  
+			  <li class="nav-item">
+				  <a class="nav-link "  href="view-enquiries">View Enquiries</a> 
+			  </li>
+			  
+			  <li class="nav-item">
+				  <p>Welcome ,<span th:text="${session.CNAME}"></span></p>
+			  </li>
+			  
+			  <li class="nav-item">
+				  <a class="nav-link "  href="logout">Logout</a> 
+			  </li>
+		  </ul>
+		  
+		  
+		  <h2>Add Course Enquiry</h2>
+		  
+		   <span style="color: green;">
+			  <p th:text="${smsg}"></p>
+		  </span>
+		  
+		  <span style="color: red;">
+			  <p th:text="${emsg}"></p>
+		  </span>
+		  
+		  <form th:action="@{/add}" th:object="${enquiryDto}" method="post">
+			  <table>
+			  <tr>
+				  <td>Student Name</td>
+				  <td> <input type="text" th:field="*{studentName}"></td>
+				       <input type="hidden" th:field="*{enquiryId}">
+			  </tr>
+			  
+			  <tr>
+				  <td>Student Phno</td>
+				  <td> <input type="text" th:field="*{studentPhno}"></td>
+			  </tr>
+			  
+			  <tr>
+				  <td>Course Name</td>
+				  <td> 
+					  <select th:field="*{courseId}">
+						  <option value="">-select-</option>
+						  <option th:each="course : ${courses}" th:value="${course.courseId}" 
+							  th:text="${course.courseName}">
+						  </option>
+
+					  </select>
+				  </td>
+			  </tr>
+			  
+			  <tr>
+				  <td>Class Mode</td>
+				  <td> 
+					  <select th:field="*{classMode}">
+						  <option value="">-select-</option>
+						  <option value="ONLINE">ONLINE</option>
+						  <option value="CLASSROOM">CLASSROOM</option>
+					  </select>
+				  </td>
+			  </tr>
+			  
+			  <tr>
+				  <td>Enquiry Status</td>
+				  <td>
+					  <select th:field="*{status}">
+						  <option value="">-select-</option>
+						  <option value="OPEN">OPEN</option>
+						  <option value="ENROLLED">ENROLLED</option>
+						  <option value="LOST">LOST</option>
+					  </select>
+				  </td>
+			  </tr>
+			  
+			  <tr>
+				  <td>
+					  <input type="submit" value="save" class="btn btn-primary">
+				  </td>
+			  </tr>
+		  </table>
+		  </form>
+		  
+	  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
